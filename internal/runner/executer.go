@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	"github.com/projectdiscovery/gologger"
+	"github.com/projectdiscovery/katana/pkg/engine/parser"
 	errorutil "github.com/projectdiscovery/utils/errors"
 	urlutil "github.com/projectdiscovery/utils/url"
 	"github.com/remeh/sizedwaitgroup"
@@ -11,6 +12,9 @@ import (
 
 // ExecuteCrawling executes the crawling main loop
 func (r *Runner) ExecuteCrawling() error {
+
+	parser.InitWithOptions(r.options)
+
 	if r.crawler == nil {
 		return errorutil.New("crawler is not initialized")
 	}
